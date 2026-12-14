@@ -1,0 +1,24 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "5000:5000"
+    container_name: frontend
+
+  dotnet-api:
+    build: ./dotnet-api
+    ports:
+      - "8080:8080"
+    container_name: dotnet-api
+
+  go-api:
+    build: ./go-api
+    ports:
+      - "9090:9090"
+    container_name: go-api
+
+  nginx:
+    build: ./nginx
+    ports:
+      - "80:80"
+    container_name: nginx
