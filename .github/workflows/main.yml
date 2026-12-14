@@ -25,4 +25,31 @@ jobs:
           context: ./frontend
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/frontend:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/p3frontend:latest
+
+
+      - name: Build and push net
+        uses: docker/build-push-action@v5
+        with:
+          context: ./dotnet-api
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/p3dotnet:latest
+
+
+      - name: Build and push go
+        uses: docker/build-push-action@v5
+        with:
+          context: ./go-api
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/p3go:latest
+
+
+      - name: Build and push nginx
+        uses: docker/build-push-action@v5
+        with:
+          context: ./nginx
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/p3nginx:latest
